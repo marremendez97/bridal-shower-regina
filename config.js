@@ -2,7 +2,7 @@
    DATOS DE LA INVITACIÓN — edita estas líneas para personalizarla
    ===================================================================== */
 window.INVITE = {
-  bride:    "María\nRegina",               // \n = segunda línea
+  bride:    "Regina",                      // \n = segunda línea
   intro1:   "Acompáñanos a celebrar",
   intro2:   "la despedida de soltera de",
   date:     "Sáb | 30 de enero | 9 AM",

@@ -275,6 +275,7 @@ const $ = id => document.getElementById(id);
 const [n1, n2 = ''] = (C.bride || '').split('\n');
 const set = (id, v) => { $(id).textContent = v || ''; $(id).hidden = !v; };
 set('iIntro1', C.intro1); set('iIntro2', C.intro2); set('iName1', n1); set('iName2', n2);
+if (!n2) $('iName1').style.top = '64.85%';
 set('iDate', C.date); set('iVenue', C.venue); set('iAddr', C.address); set('iHost', C.host);
 
 const stage = $('stage'), back = $('back'), pocket = $('pocket'), flapwrap = $('flapwrap'), flap = $('flap'),
