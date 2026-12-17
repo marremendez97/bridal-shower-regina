@@ -12,7 +12,7 @@
 <link rel="artifact-thumbnail" href="assets/thumb.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&family=Tinos:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Great+Vibes&family=Tinos:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--powder:#C4D8E8;--dusty:#91ADC4;--french:#527B9B;--deep:#284B63;--ivory:#FAF8F4;
   --t-title:#6C8396;--t-body:#35556F;--ew:340px;--eh:240px;--cw:340px}
@@ -49,14 +49,14 @@ svg{display:block}
   box-shadow:0 0 0 .5px rgba(40,75,99,.10),0 1px 2px rgba(40,75,99,.10),0 14px 34px -10px rgba(40,75,99,.30);
   transform-origin:50% 50%;will-change:transform}
 #card.done{will-change:auto}
-.s{font:400 10.6cqw/1 "Pinyon Script",cursive;color:#2E4F6A;letter-spacing:0}
+.s{font:400 10.2cqw/1 "Great Vibes",cursive;color:#2E4F6A;letter-spacing:0}
 #sc1{top:24.2%;left:42%;right:8%}
 #sc2{top:34.4%;left:47%;right:5%}
 #dress{z-index:3;width:var(--dw);height:calc(var(--dw)*1.41);margin:calc(var(--dw)*-.705) 0 0 calc(var(--dw)/-2);container-type:inline-size;
   background:#FAF8F4 url(assets/dress.jpg) center/100% 100% no-repeat;border-radius:1.5px;cursor:pointer;
   box-shadow:0 0 0 .5px rgba(40,75,99,.10),0 1px 2px rgba(40,75,99,.10),0 14px 34px -10px rgba(40,75,99,.30);transform-origin:50% 50%;will-change:transform}
 #dress p{position:absolute;left:8%;right:8%;margin:0;text-align:center;white-space:nowrap;line-height:1}
-#dress .dt{top:10.5%;font:400 13.5cqw/1 "Pinyon Script",cursive;color:#2E4F6A}
+#dress .dt{top:10.5%;font:400 12.6cqw/1 "Great Vibes",cursive;color:#2E4F6A}
 #dress .da{top:24.6%;font:400 5.3cqw/1 "Cormorant Garamond",serif;letter-spacing:.16em;color:var(--t-title)}
 #dress .dd{top:88.2%;font:italic 400 3.75cqw/1 Tinos,serif;letter-spacing:.03em;color:var(--t-body)}
 #dress.front{box-shadow:0 0 0 .5px rgba(40,75,99,.10),0 2px 4px rgba(40,75,99,.12),0 26px 60px -14px rgba(40,75,99,.42)}
@@ -69,15 +69,17 @@ svg{display:block}
 .b{font:400 2.72cqw/1 Tinos,"Times New Roman",serif;letter-spacing:.045em;color:var(--t-body)}
 .n{font:400 6.55cqw/1 "Cormorant Garamond",serif;letter-spacing:.045em;text-transform:uppercase;color:var(--t-title)}
 .d{font:400 3.0cqw/1 Tinos,"Times New Roman",serif;letter-spacing:.02em;text-transform:uppercase;color:var(--t-body)}
-#iIntro1{top:54.15%}
-#iIntro2{top:57.6%;font-style:italic}
-#iName1{top:62.2%}
-#iName2{top:67.5%}
-#iDate{top:73.95%}
-#iVenue{top:78.85%}
-#iAddr{top:82.1%}
-#iHost{top:92.6%;font-style:italic}
-.acts{position:absolute;left:44%;right:9.2%;top:85.5%;display:flex;justify-content:center;opacity:0;transition:opacity 1.2s ease}
+#iIntro1{top:52.4%}
+#iIntro2{top:55.6%;font-style:italic}
+#iName1{top:59.4%}
+#iName2{top:64.4%}
+#iDate{top:68.6%}
+#iVenue{top:72.8%}
+#iAddr{top:75.9%}
+#iHost{top:85.9%;font-style:italic}
+#iContrib{top:90.9%;letter-spacing:.1em}
+#iAcct{top:94%}
+.acts{position:absolute;left:44%;right:9.2%;top:79.4%;display:flex;justify-content:center;opacity:0;transition:opacity 1.2s ease}
 #card.done .acts{opacity:1}
 .btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:max(5.8cqw,28px);padding:0 3.6cqw;
   border:.6px solid rgba(53,85,111,.55);border-radius:999px;background:#fff;color:var(--t-body);text-decoration:none;white-space:nowrap;
@@ -180,6 +182,8 @@ svg{display:block}
     <p class="l b" id="iAddr"></p>
     <div class="acts"><button class="btn" id="rsvpBtn" type="button">RSVP · Confirmar asistencia</button></div>
     <p class="l b" id="iHost"></p>
+    <p class="l d" id="iContrib"></p>
+    <p class="l b" id="iAcct"></p>
   </article>
 
   <div id="pocket" class="abs">
@@ -300,8 +304,11 @@ const $ = id => document.getElementById(id);
 const [n1, n2 = ''] = (C.bride || '').split('\n');
 const set = (id, v) => { $(id).textContent = v || ''; $(id).hidden = !v; };
 set('iIntro1', C.intro1); set('iIntro2', C.intro2); set('iName1', n1); set('iName2', n2);
-if (!n2) $('iName1').style.top = '64.85%';
+if (!n2) $('iName1').style.top = '61.6%';
 set('iDate', C.date); set('iVenue', C.venue); set('iAddr', C.address); set('iHost', C.host);
+const BK = C.bank || {};
+set('iContrib', C.contribution);
+set('iAcct', BK.numero ? ['Cuenta', BK.banco, BK.tipo].filter(Boolean).join(' ') + ' · ' + BK.numero : (C.contribution ? 'No. de cuenta por confirmar' : ''));
 
 const stage = $('stage'), back = $('back'), pocket = $('pocket'), flapwrap = $('flapwrap'), flap = $('flap'),
       seal = $('seal'), card = $('card'), dress = $('dress'), hint = $('hint'), flapShadow = $('flapShadow'), tip = $('tip');

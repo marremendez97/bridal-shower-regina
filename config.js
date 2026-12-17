@@ -9,6 +9,7 @@ window.INVITE = {
   venue:    "Phillipa & Kai",
   address:  "15 Calle 6-75, Zona 10",
   host:     "Ofrecido por Claudia y Paula",
+  contribution: "Contribución Q175",       // aparece hasta abajo de la invitación, con la cuenta
   thanksWhen: "el sábado 30 de enero a las 9 AM en Phillipa & Kai",
 
   // Datos bancarios para el depósito (deja "" lo que no aplique)
@@ -17,7 +18,7 @@ window.INVITE = {
     tipo:   "",
     numero: "",
     nombre: "",
-    monto:  ""
+    monto:  "Q175"
   },
 
   // Supabase (Project Settings → API). La anon key es pública por diseño.
