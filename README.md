@@ -1,4 +1,4 @@
-# Something Blue Before I Do — invitación digital
+# Bridal Shower Regina — invitación digital
 
 Invitación interactiva (sobre que se abre) con RSVP y carga de comprobante de depósito.
 
@@ -23,8 +23,8 @@ Llena `bank` en `config.js` (banco, tipo, número, a nombre de, monto).
 
 ### 3. Publicar en Vercel
 1. vercel.com → **Add New → Project** → importa este repositorio de GitHub.
-2. Framework: **Other**. Sin comando de build. **Deploy**.
-3. Comparte por WhatsApp el link que te da Vercel (por ejemplo `https://something-blue.vercel.app`).
+2. En **Project Name** escribe `bridal-shower-regina`. Framework: **Other**. Sin comando de build. **Deploy**.
+3. Comparte por WhatsApp el link: `https://bridal-shower-regina.vercel.app` (si ese nombre estuviera ocupado, Vercel te sugiere uno parecido).
    El panel queda en `https://…vercel.app/admin.html`.
 
 ## Seguridad

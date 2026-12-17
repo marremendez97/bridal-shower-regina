@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Something Blue Before I Do</title>
-<meta name="claude:search" content="An interactive bridal shower invitation in Spanish that opens like a real envelope. A landscape powder blue envelope with a blue wax seal opens and an ivory card with watercolor blue flowers and a ribbon bow slides out and turns upright. Guests confirm attendance in an RSVP form with bank details and a receipt upload. Fine art stationery, digital invitation, despedida de soltera.">
-<meta property="og:title" content="Something Blue Before I Do">
+<title>Bridal Shower Regina</title>
+<meta name="claude:search" content="An interactive bridal shower invitation in Spanish that opens like a real envelope. A landscape powder blue envelope with a blue wax seal opens and an ivory card with watercolor blue flowers and a ribbon bow slides out and turns upright. Guests confirm attendance in an RSVP form with bank details and a receipt upload. A second Dress Code card with watercolor blue cocktail dresses and a six-blue palette comes out with it. Fine art stationery, digital invitation, despedida de soltera.">
+<meta property="og:title" content="Bridal Shower Regina">
 <meta property="og:description" content="Estás invitada. Toca para abrir tu invitación.">
 <meta property="og:image" content="assets/thumb.jpg">
 <meta name="theme-color" content="#EEF1F2">
 <link rel="artifact-thumbnail" href="assets/thumb.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Tinos:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&family=Tinos:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--powder:#C4D8E8;--dusty:#91ADC4;--french:#527B9B;--deep:#284B63;--ivory:#FAF8F4;
   --t-title:#6C8396;--t-body:#35556F;--ew:340px;--eh:240px;--cw:340px}
@@ -27,28 +27,44 @@ body{margin:0;overflow:hidden;color:var(--deep);font:16px/1.5 Tinos,"Times New R
 /* ---------- envelope (landscape) ---------- */
 #back,#pocket,#flapwrap{width:var(--ew);height:var(--eh);margin:calc(var(--eh)/-2) 0 0 calc(var(--ew)/-2);will-change:transform}
 #back{z-index:1;border-radius:2px;box-shadow:0 1px 2px rgba(40,75,99,.12),0 18px 40px -8px rgba(40,75,99,.28),0 40px 80px -30px rgba(40,75,99,.25)}
-#pocket{z-index:4}
-#flapwrap{z-index:5;perspective:calc(var(--ew)*2.6);perspective-origin:50% 0;pointer-events:none}
+#pocket{z-index:5}
+#flapwrap{z-index:6;perspective:calc(var(--ew)*2.6);perspective-origin:50% 0;pointer-events:none}
 #flap{position:absolute;left:0;top:0;width:100%;height:calc(var(--eh)*345/570);transform-origin:50% 0;transform-style:preserve-3d;will-change:transform}
 #flap svg{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:visible}
 #flap .in{transform:rotateX(180deg)}
 svg{display:block}
-#seal{z-index:6;width:calc(var(--ew)*.21);aspect-ratio:1;margin:0 0 0 calc(var(--ew)*-.105);
+#seal{z-index:7;width:calc(var(--ew)*.21);aspect-ratio:1;margin:0 0 0 calc(var(--ew)*-.105);
   top:calc(50% - var(--eh)/2 + var(--eh)*.585 - var(--ew)*.105);border:0;padding:0;background:none;cursor:pointer;border-radius:50%;
   filter:drop-shadow(0 2px 2px rgba(20,40,60,.35)) drop-shadow(0 6px 10px rgba(20,40,60,.18));will-change:transform}
 #seal img{width:100%;height:100%;display:block;pointer-events:none}
 #seal:focus-visible{outline:2px solid var(--french);outline-offset:6px}
-#hint{z-index:7;width:14em;margin-left:-7em;text-align:center;top:calc(50% + var(--eh)/2 + 26px);
+#hint{z-index:8;width:14em;margin-left:-7em;text-align:center;top:calc(50% + var(--eh)/2 + 26px);
   font:italic 400 19px/1 "Cormorant Garamond",serif;letter-spacing:.08em;color:var(--deep);opacity:0;transition:opacity .8s ease}
 #stage.ready #hint{opacity:1;animation:breathe 3.2s ease-in-out 1.6s infinite}
 @keyframes breathe{50%{opacity:.5}}
 
 /* ---------- card (Canva design) ---------- */
-#card{z-index:3;width:var(--cw);height:calc(var(--cw)*1777/1261);margin:calc(var(--cw)*-1777/1261/2) 0 0 calc(var(--cw)/-2);
+#card{z-index:4;width:var(--cw);height:calc(var(--cw)*1777/1261);margin:calc(var(--cw)*-1777/1261/2) 0 0 calc(var(--cw)/-2);
   container-type:inline-size;background:#fff url(assets/card.jpg) center/100% 100% no-repeat;border-radius:1.5px;
   box-shadow:0 0 0 .5px rgba(40,75,99,.10),0 1px 2px rgba(40,75,99,.10),0 14px 34px -10px rgba(40,75,99,.30);
   transform-origin:50% 50%;will-change:transform}
 #card.done{will-change:auto}
+.s{font:400 10.6cqw/1 "Pinyon Script",cursive;color:#2E4F6A;letter-spacing:0}
+#sc1{top:24.2%;left:42%;right:8%}
+#sc2{top:34.4%;left:47%;right:5%}
+#dress{z-index:3;width:var(--dw);height:calc(var(--dw)*1.41);margin:calc(var(--dw)*-.705) 0 0 calc(var(--dw)/-2);container-type:inline-size;
+  background:#FAF8F4 url(assets/dress.jpg) center/100% 100% no-repeat;border-radius:1.5px;cursor:pointer;
+  box-shadow:0 0 0 .5px rgba(40,75,99,.10),0 1px 2px rgba(40,75,99,.10),0 14px 34px -10px rgba(40,75,99,.30);transform-origin:50% 50%;will-change:transform}
+#dress p{position:absolute;left:8%;right:8%;margin:0;text-align:center;white-space:nowrap;line-height:1}
+#dress .dt{top:10.5%;font:400 13.5cqw/1 "Pinyon Script",cursive;color:#2E4F6A}
+#dress .da{top:24.6%;font:400 5.3cqw/1 "Cormorant Garamond",serif;letter-spacing:.16em;color:var(--t-title)}
+#dress .dd{top:88.2%;font:italic 400 3.75cqw/1 Tinos,serif;letter-spacing:.03em;color:var(--t-body)}
+#dress.front{box-shadow:0 0 0 .5px rgba(40,75,99,.10),0 2px 4px rgba(40,75,99,.12),0 26px 60px -14px rgba(40,75,99,.42)}
+#dress.done{will-change:auto}
+.live{transition:transform .9s cubic-bezier(.22,.8,.24,1),box-shadow .9s ease}
+#tip{position:fixed;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));z-index:12;text-align:center;margin:0;pointer-events:none;
+  font:italic 400 15px/1.2 "Cormorant Garamond",serif;letter-spacing:.06em;color:var(--t-body);opacity:0;transition:opacity 1s ease}
+#tip.on{opacity:.85}
 .l{position:absolute;left:44%;right:9.2%;margin:0;text-align:center;white-space:nowrap;line-height:1}
 .b{font:400 2.72cqw/1 Tinos,"Times New Roman",serif;letter-spacing:.045em;color:var(--t-body)}
 .n{font:400 6.55cqw/1 "Cormorant Garamond",serif;letter-spacing:.045em;text-transform:uppercase;color:var(--t-title)}
@@ -146,7 +162,15 @@ svg{display:block}
     </svg>
   </div>
 
-  <article id="card" class="abs" aria-label="Something blue before I do">
+  <article id="dress" class="abs" aria-label="Dress code" tabindex="0">
+    <p class="dt">Dress Code</p>
+    <p class="da">COCKTAIL ATTIRE</p>
+    <p class="dd">Vestido cóctel en tonalidades de azul.</p>
+  </article>
+
+  <article id="card" class="abs" aria-label="Something Blue before I do">
+    <p class="l s" id="sc1">Something</p>
+    <p class="l s" id="sc2">Blue</p>
     <p class="l b" id="iIntro1"></p>
     <p class="l b" id="iIntro2"></p>
     <p class="l n" id="iName1"></p>
@@ -209,6 +233,7 @@ svg{display:block}
 
   <button id="seal" class="abs" type="button" aria-label="Abrir la invitación"><img src="assets/seal.png" alt=""></button>
   <p id="hint" class="abs">Toca para abrir</p>
+  <p id="tip">Toca el Dress Code para verlo de cerca</p>
 </main>
 
 <!-- RSVP -->
@@ -279,22 +304,44 @@ if (!n2) $('iName1').style.top = '64.85%';
 set('iDate', C.date); set('iVenue', C.venue); set('iAddr', C.address); set('iHost', C.host);
 
 const stage = $('stage'), back = $('back'), pocket = $('pocket'), flapwrap = $('flapwrap'), flap = $('flap'),
-      seal = $('seal'), card = $('card'), hint = $('hint'), flapShadow = $('flapShadow');
+      seal = $('seal'), card = $('card'), dress = $('dress'), hint = $('hint'), flapShadow = $('flapShadow'), tip = $('tip');
 const root = document.documentElement;
-const CR = 1777 / 1261;
+const CR = 1777 / 1261, DR = 1.41, DK = 0.8;   // card ratio, dress ratio, dress size vs card
 let G = {};
 
+/* final flat-lay composition: invitation = protagonist, dress card tucked behind, offset + tilted */
 function layout() {
   const vw = innerWidth, vh = innerHeight;
   const ew = Math.min(vw * 0.9, 560, vh * 0.62 * 810 / 570);
   const eh = ew * 570 / 810;
-  const cw = Math.min(vw * 0.92, (vh - 28) / CR, 520);
+  const portrait = vw / vh < 0.95;
+  let cw, M, D;
+  if (portrait) {
+    const peek = 0.43;                                   // visible part of the dress card above the invitation
+    cw = Math.min(vw * 0.86, (vh - 74) / (CR + DK * DR * peek), 500);
+    const dw = cw * DK, dh = dw * DR, ch = cw * CR, Ht = ch + dh * peek;
+    const y0 = -Ht / 2 - 12;
+    const mx = Math.min(cw * 0.05, vw / 2 - cw / 2 - 6);
+    M = { x: mx, y: y0 + dh * peek + ch / 2, r: 1.2 };
+    D = { x: -Math.min(cw * 0.15, vw / 2 - dw / 2 - 10), y: y0 + dh / 2, r: -7 };
+  } else {
+    const ovl = 0.14;                                    // dress tucked slightly under the invitation
+    cw = Math.min((vh - 64) / CR, vw * 0.9 / (1 + DK * (1 - ovl)), 520);
+    const dw = cw * DK, Wt = cw + dw * (1 - ovl);
+    const mxc = -Wt / 2 + cw / 2;
+    M = { x: mxc, y: -6, r: -1.2 };
+    D = { x: mxc + cw / 2 - dw * ovl + dw / 2, y: cw * 0.07, r: 6.5 };
+  }
+  const dw = cw * DK;
   root.style.setProperty('--ew', ew + 'px');
   root.style.setProperty('--eh', eh + 'px');
   root.style.setProperty('--cw', cw + 'px');
-  const s0 = ew * 0.9 / (cw * CR);
-  const H0 = cw * s0;
-  G = { vw, vh, ew, eh, cw, s0, H0 };
+  root.style.setProperty('--dw', dw + 'px');
+  const s0 = ew * 0.9 / (cw * CR), H0 = cw * s0;
+  const sd0 = ew * 0.84 / (dw * DR), Hd0 = dw * sd0;
+  // focused dress card: centred, straight, enlarged for reading
+  const fs = Math.min(vw * 0.9 / dw, (vh - 56) / (dw * DR), 1.45);
+  G = { vw, vh, ew, eh, cw, dw, s0, H0, sd0, Hd0, M, D, fs, portrait };
 }
 layout();
 
@@ -303,13 +350,16 @@ const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const easeS = t => -(Math.cos(Math.PI * t) - 1) / 2;
 const easeO = t => 1 - Math.pow(1 - t, 3);
 const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, q) => a + (b - a) * q;
+const tf = (x, y, r, s) => `translate3d(${x}px,${y}px,0) rotate(${r}deg) scale(${s})`;
 
-let opened = false, start = 0, raised = false, flapBehind = false;
-const T_OUT = 3000, T_END = 4700;
+let opened = false, start = 0, raised = false, raisedD = false, flapBehind = false, settled = false, focus = false;
+const T_OUT = 3000, T_END = 4700, LAG = 170, D_OUT = T_OUT + LAG, D_END = T_END + 260;
+const envAt = t => G.vh * ease(seg(t, 2000, 4300));
 
 function frame(now) {
   const t = now - start;
-  const { vh, ew, eh, s0, H0 } = G;
+  const { vh, ew, eh, s0, H0, sd0, Hd0, M, D } = G;
   const sl = seg(t, 0, 240), sf = seg(t, 200, 900);
   seal.style.transform = `translate3d(0,${ew * 0.32 * ease(sf)}px,0) rotate(${14 * ease(sf)}deg) scale(${1 + 0.06 * easeO(sl) + 0.04 * sf})`;
   seal.style.opacity = 1 - ease(seg(t, 380, 900));
@@ -317,23 +367,57 @@ function frame(now) {
   flap.style.transform = `rotateX(${ang}deg)`;
   flapShadow.style.opacity = (0.22 * (1 - clamp(fp * 2.2))).toFixed(3);
   if (!flapBehind && ang > 90) { flapBehind = true; flapwrap.style.zIndex = 2; }
-  const ep = seg(t, 2000, 4300);
-  const envY = vh * ease(ep);
+  const envY = envAt(t);
   const eo = 1 - easeS(seg(t, 3300, 4300));
   for (const el of [back, pocket, flapwrap]) { el.style.transform = `translate3d(0,${envY}px,0)`; el.style.opacity = eo; }
-  const envAt = vh * ease(seg(T_OUT, 2000, 4300));
-  const ty1 = Math.min(-vh * 0.12, envAt - eh / 2 - H0 / 2 - 12);
   const ty0 = eh * 0.02;
-  let ty, sc = s0, rot = -90;
-  if (t < T_OUT) ty = ty0 + (ty1 - ty0) * ease(seg(t, 1200, T_OUT));
-  else { const q = ease(seg(t, T_OUT, T_END)); ty = ty1 * (1 - q); sc = s0 + (1 - s0) * q; rot = -90 * (1 - q); }
-  card.style.transform = `translate3d(0,${ty}px,0) rotate(${rot}deg) scale(${sc})`;
-  if (!raised && ty + H0 / 2 < envY - eh / 2 - 2) { raised = true; card.style.zIndex = 10; }
-  if (t < T_END + 50) requestAnimationFrame(frame); else finish();
+  // invitation
+  const ty1 = Math.min(-vh * 0.12, envAt(T_OUT) - eh / 2 - H0 / 2 - 12);
+  if (t < T_OUT) card.style.transform = tf(0, lerp(ty0, ty1, ease(seg(t, 1200, T_OUT))), -90, s0);
+  else { const q = ease(seg(t, T_OUT, T_END)); card.style.transform = tf(M.x * q, lerp(ty1, M.y, q), lerp(-90, M.r, q), lerp(s0, 1, q)); }
+  if (!raised && (t < T_OUT ? lerp(ty0, ty1, ease(seg(t, 1200, T_OUT))) : ty1) + H0 / 2 < envY - eh / 2 - 2) { raised = true; card.style.zIndex = 10; }
+  // dress code card: emerges together, a breath behind, slightly lower
+  const td1 = Math.min(ty1 + H0 * 0.22, envAt(D_OUT) - eh / 2 - Hd0 / 2 - 8);
+  const dRise = lerp(ty0, td1, ease(seg(t, 1200 + LAG, D_OUT)));
+  if (t < D_OUT) dress.style.transform = tf(ew * 0.015, dRise, -90, sd0);
+  else { const q = ease(seg(t, D_OUT, D_END)); dress.style.transform = tf(lerp(ew * 0.015, D.x, q), lerp(td1, D.y, q), lerp(-90, D.r, q), lerp(sd0, 1, q)); }
+  if (!raisedD && (t < D_OUT ? dRise : td1) + Hd0 / 2 < envY - eh / 2 - 2) { raisedD = true; dress.style.zIndex = 9; }
+  if (t < D_END + 50) requestAnimationFrame(frame); else finish();
 }
+
+function place() {
+  const { M, D, fs, portrait } = G;
+  if (focus) {
+    dress.style.transform = tf(0, 0, 0, fs);
+    card.style.transform = tf(M.x + (portrait ? 0 : -G.cw * 0.04), M.y, M.r * 2.2, 0.96);
+  } else {
+    dress.style.transform = tf(D.x, D.y, D.r, 1);
+    card.style.transform = tf(M.x, M.y, M.r, 1);
+  }
+}
+let zt = 0;
+function setFocus(v) {
+  if (!settled || v === focus) return;
+  focus = v; clearTimeout(zt);
+  dress.classList.toggle('front', v);
+  if (v) dress.style.zIndex = 11;
+  else zt = setTimeout(() => { dress.style.zIndex = 9; }, 380);
+  dress.setAttribute('aria-pressed', v);
+  tip.classList.remove('on');
+  place();
+}
+dress.addEventListener('click', () => setFocus(!focus));
+dress.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setFocus(!focus); } });
+card.addEventListener('click', e => { if (focus && !e.target.closest('button')) setFocus(false); });
+stage.addEventListener('click', e => { if (focus && e.target === stage) setFocus(false); });
+
 function finish() {
-  card.style.transform = 'none'; card.style.zIndex = 10; card.classList.add('done');
+  card.style.zIndex = 10; dress.style.zIndex = 9; card.classList.add('done'); dress.classList.add('done');
   for (const el of [back, pocket, flapwrap, seal]) el.style.visibility = 'hidden';
+  settled = true; place();
+  requestAnimationFrame(() => { card.classList.add('live'); dress.classList.add('live'); });
+  setTimeout(() => { if (!focus) tip.classList.add('on'); }, 700);
+  setTimeout(() => tip.classList.remove('on'), 9000);
 }
 function open() {
   if (opened) return; opened = true;
@@ -341,22 +425,27 @@ function open() {
   seal.disabled = true;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     for (const el of [back, pocket, flapwrap, seal]) { el.style.transition = 'opacity .6s'; el.style.opacity = 0; }
-    card.style.opacity = 0;
-    setTimeout(() => { finish(); card.style.transition = 'opacity .8s'; card.style.opacity = 1; }, 500);
+    card.style.opacity = dress.style.opacity = 0;
+    setTimeout(() => { finish(); for (const el of [card, dress]) { el.style.transition = 'opacity .8s'; el.style.opacity = 1; } }, 500);
     return;
   }
   start = performance.now(); requestAnimationFrame(frame);
 }
 seal.addEventListener('click', open);
 pocket.addEventListener('click', open);
-function placeClosed() { if (!opened) card.style.transform = `translate3d(0,${G.eh * 0.02}px,0) rotate(-90deg) scale(${G.s0})`; }
+function placeClosed() {
+  if (opened) return;
+  card.style.transform = tf(0, G.eh * 0.02, -90, G.s0);
+  dress.style.transform = tf(G.ew * 0.015, G.eh * 0.02, -90, G.sd0);
+}
 placeClosed();
-addEventListener('resize', () => { layout(); placeClosed(); });
+addEventListener('resize', () => { layout(); if (settled) place(); else placeClosed(); });
 
-const pre = ['assets/card.jpg', 'assets/seal.png', 'assets/liner.jpg', 'assets/paper_blue.jpg'].map(src => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = src; }));
+const pre = ['assets/card.jpg', 'assets/dress.jpg', 'assets/seal.png', 'assets/liner.jpg', 'assets/paper_blue.jpg'].map(src => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = src; }));
 Promise.race([Promise.all([document.fonts.ready, ...pre]), new Promise(r => setTimeout(r, 4000))])
   .then(() => requestAnimationFrame(() => stage.classList.add('ready')));
 window.__openNow = () => { opened = true; finish(); hint.style.display = 'none'; };
+window.__focus = setFocus;
 
 /* ---------------- RSVP ---------------- */
 const rsvp = $('rsvp'), reply = $('reply'), form = $('rForm'), msg = $('rMsg');
