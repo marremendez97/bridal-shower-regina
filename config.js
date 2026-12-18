@@ -22,5 +22,5 @@ window.INVITE = {
   },
 
   // Link de la "Aplicación web" del script de Google (termina en /exec). Ver README.
-  sheetsUrl: ""
+  sheetsUrl: "https://script.google.com/macros/s/AKfycbyRExmhFun4CeYtrjhAXzMdF8EVxIEb0rFryuqP1mA9-lJ12TlUiJbgY88uXk-ZCyFYmA/exec"
 };
