@@ -8,8 +8,8 @@
 <meta property="og:title" content="Bridal Shower Regina">
 <meta property="og:description" content="Estás invitada. Toca para abrir tu invitación.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://bridal-shower-regina.vercel.app/">
-<meta property="og:image" content="https://bridal-shower-regina.vercel.app/assets/thumb.jpg">
+<meta property="og:url" content="https://marremendez97.github.io/bridal-shower-regina/">
+<meta property="og:image" content="https://marremendez97.github.io/bridal-shower-regina/assets/thumb.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Sobre azul con sello de cera R">
@@ -499,7 +499,7 @@ $('file').onchange = async e => {
   const isPdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
   const isImg = f.type.startsWith('image/') || /\.(jpe?g|png|heic|heif|webp)$/i.test(f.name);
   if (!isPdf && !isImg) { msg.textContent = 'Sube una imagen o un PDF.'; return; }
-  if (f.size > 15 * 1048576) { msg.textContent = 'El archivo pesa más de 15 MB. Intenta con una foto o un PDF más ligero.'; return; }
+  if (f.size > 10 * 1048576) { msg.textContent = 'El archivo pesa más de 10 MB. Intenta con una foto o un PDF más ligero.'; return; }
   msg.textContent = '';
   receipt = isImg ? await shrink(f) : f;
   if (prevURL) URL.revokeObjectURL(prevURL);
@@ -520,13 +520,7 @@ async function shrink(f) {
   } catch { return f; }
 }
 
-let sb = null;
-function client() {
-  if (sb) return sb;
-  if (!C.supabaseUrl || !C.supabaseAnonKey || !window.supabase) return null;
-  sb = window.supabase.createClient(C.supabaseUrl, C.supabaseAnonKey, { auth: { persistSession: false } });
-  return sb;
-}
+const b64 = blob => new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = ko; r.readAsDataURL(blob); });
 function showDone(name, yes) {
   const first = name.split(/\s+/)[0];
   const bride = (C.bride || '').replace('\n', ' ');
@@ -546,19 +540,18 @@ form.addEventListener('submit', async e => {
   const yes = $('attY').checked;
   if (name.split(' ').length < 2) { msg.textContent = 'Escribe tu nombre y apellido.'; $('gName').focus(); return; }
   if (yes && !receipt) { msg.textContent = 'Adjunta tu comprobante de depósito.'; return; }
-  const db = client();
-  if (!db) { msg.textContent = 'La confirmación en línea se activará muy pronto.'; return; }
+  if (!C.sheetsUrl) { msg.textContent = 'La confirmación en línea se activará muy pronto.'; return; }
   busy = true; $('sendBtn').disabled = true; $('sendBtn').textContent = 'Enviando…'; msg.textContent = '';
   try {
-    let path = null;
+    const data = { name, attending: yes };
     if (yes) {
       const ext = receipt.type === 'application/pdf' ? 'pdf' : (receipt.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg');
-      path = `${new Date().toISOString().slice(0, 10)}/${crypto.randomUUID()}.${ext}`;
-      const up = await db.storage.from('comprobantes').upload(path, receipt, { contentType: receipt.type || 'application/octet-stream', upsert: false });
-      if (up.error) throw up.error;
+      data.file = { data: await b64(receipt), mime: receipt.type || 'application/octet-stream', ext };
     }
-    const ins = await db.from('rsvps').insert({ full_name: name, attending: yes, receipt_path: path });
-    if (ins.error) throw ins.error;
+    // text/plain avoids a CORS preflight; Apps Script answers with JSON
+    const res = await fetch(C.sheetsUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data), redirect: 'follow' });
+    const out = await res.json();
+    if (!out.ok) throw new Error(out.error || 'error');
     try { localStorage.setItem('sb-rsvp', JSON.stringify({ name, yes })); } catch {}
     showDone(name, yes);
   } catch (err) {
@@ -570,6 +563,5 @@ form.addEventListener('submit', async e => {
 });
 }
 </script>
-<script src="supabase.js" defer></script>
 </body>
 </html>

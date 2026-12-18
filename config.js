@@ -21,7 +21,6 @@ window.INVITE = {
     monto:  "Q175"
   },
 
-  // Supabase (Project Settings → API). La anon key es pública por diseño.
-  supabaseUrl:     "",
-  supabaseAnonKey: ""
+  // Link de la "Aplicación web" del script de Google (termina en /exec). Ver README.
+  sheetsUrl: ""
 };
