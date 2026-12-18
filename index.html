@@ -84,7 +84,7 @@ svg{display:block}
 #iAddr{top:75.9%}
 #iHost{top:85.9%;font-style:italic}
 #iContrib{top:90.9%;letter-spacing:.1em}
-#iAcct{top:94%}
+#iAcct{top:94%;font-size:2.55cqw}
 .acts{position:absolute;left:44%;right:9.2%;top:79.4%;display:flex;justify-content:center;opacity:0;transition:opacity 1.2s ease}
 #card.done .acts{opacity:1}
 .btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:max(5.8cqw,28px);padding:0 3.6cqw;
@@ -265,6 +265,14 @@ svg{display:block}
         </div>
 
         <div id="payPart">
+          <p class="lab">Forma de pago</p>
+          <div class="ch" role="radiogroup" aria-label="Forma de pago">
+            <label><input type="radio" name="pay" id="payT" value="transferencia" checked>Transferencia</label>
+            <label><input type="radio" name="pay" id="payC" value="efectivo">Efectivo el día</label>
+          </div>
+          <p class="soon hide" id="cashNote">Lleva tu contribución en efectivo el día del evento.</p>
+
+          <div id="trfPart">
           <div class="bank">
             <p class="lab">Datos para el depósito</p>
             <dl id="bankList"></dl>
@@ -285,6 +293,7 @@ svg{display:block}
               <div class="meta"><span id="pName"></span><small id="pSize"></small>
                 <button type="button" class="copy chg" id="chg">Cambiar archivo</button></div>
             </div>
+          </div>
           </div>
         </div>
 
@@ -314,7 +323,7 @@ if (!n2) $('iName1').style.top = '61.6%';
 set('iDate', C.date); set('iVenue', C.venue); set('iAddr', C.address); set('iHost', C.host);
 const BK = C.bank || {};
 set('iContrib', C.contribution);
-set('iAcct', BK.numero ? ['Cuenta', BK.banco, BK.tipo].filter(Boolean).join(' ') + ' · ' + BK.numero : (C.contribution ? 'No. de cuenta por confirmar' : ''));
+set('iAcct', BK.numero ? [BK.banco, BK.numero].filter(Boolean).join(' · ') : (C.contribution ? 'No. de cuenta por confirmar' : ''));
 
 const stage = $('stage'), back = $('back'), pocket = $('pocket'), flapwrap = $('flapwrap'), flap = $('flap'),
       seal = $('seal'), card = $('card'), dress = $('dress'), hint = $('hint'), flapShadow = $('flapShadow'), tip = $('tip');
@@ -482,8 +491,8 @@ for (const [k, v] of rows) {
   $('bankList').append(dt, dd);
 }
 
-const syncAtt = () => { const y = $('attY').checked; $('payPart').classList.toggle('hide', !y); $('sendBtn').textContent = y ? 'Confirmar mi asistencia' : 'Enviar respuesta'; };
-$('attY').onchange = $('attN').onchange = syncAtt;
+const syncAtt = () => { const y = $('attY').checked, cash = $('payC').checked; $('payPart').classList.toggle('hide', !y); $('trfPart').classList.toggle('hide', cash); $('cashNote').classList.toggle('hide', !cash); $('sendBtn').textContent = y ? 'Confirmar mi asistencia' : 'Enviar respuesta'; };
+$('attY').onchange = $('attN').onchange = $('payT').onchange = $('payC').onchange = syncAtt;
 $('rsvpBtn').onclick = () => { rsvp.classList.add('open'); msg.textContent = ''; };
 const closeR = () => rsvp.classList.remove('open');
 $('rClose').onclick = closeR;
@@ -521,30 +530,30 @@ async function shrink(f) {
 }
 
 const b64 = blob => new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = ko; r.readAsDataURL(blob); });
-function showDone(name, yes) {
+function showDone(name, yes, cash) {
   const first = name.split(/\s+/)[0];
   const bride = (C.bride || '').replace('\n', ' ');
   $('dTitle').textContent = yes ? `¡Gracias, ${first}!` : `Gracias por avisarnos, ${first}`;
   $('dText').textContent = yes
-    ? `Tu asistencia quedó confirmada y recibimos tu comprobante. Te esperamos ${C.thanksWhen || ''} para celebrar a ${bride}.`
+    ? (cash ? `Tu asistencia quedó confirmada. Recuerda llevar tu contribución en efectivo. Te esperamos ${C.thanksWhen || ''} para celebrar a ${bride}.` : `Tu asistencia quedó confirmada y recibimos tu comprobante. Te esperamos ${C.thanksWhen || ''} para celebrar a ${bride}.`)
     : `Te vamos a extrañar. Gracias por acompañar a ${bride} con tu cariño.`;
   reply.classList.add('sent');
 }
-try { const s = JSON.parse(localStorage.getItem('sb-rsvp') || 'null'); if (s) showDone(s.name, s.yes); } catch {}
+try { const s = JSON.parse(localStorage.getItem('sb-rsvp') || 'null'); if (s) showDone(s.name, s.yes, s.cash); } catch {}
 
 let busy = false;
 form.addEventListener('submit', async e => {
   e.preventDefault();
   if (busy) return;
   const name = $('gName').value.trim().replace(/\s+/g, ' ');
-  const yes = $('attY').checked;
+  const yes = $('attY').checked, cash = yes && $('payC').checked;
   if (name.split(' ').length < 2) { msg.textContent = 'Escribe tu nombre y apellido.'; $('gName').focus(); return; }
-  if (yes && !receipt) { msg.textContent = 'Adjunta tu comprobante de depósito.'; return; }
+  if (yes && !cash && !receipt) { msg.textContent = 'Adjunta tu comprobante de depósito.'; return; }
   if (!C.sheetsUrl) { msg.textContent = 'La confirmación en línea se activará muy pronto.'; return; }
   busy = true; $('sendBtn').disabled = true; $('sendBtn').textContent = 'Enviando…'; msg.textContent = '';
   try {
-    const data = { name, attending: yes };
-    if (yes) {
+    const data = { name, attending: yes, pay: yes ? (cash ? 'efectivo' : 'transferencia') : '' };
+    if (yes && !cash) {
       const ext = receipt.type === 'application/pdf' ? 'pdf' : (receipt.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg');
       data.file = { data: await b64(receipt), mime: receipt.type || 'application/octet-stream', ext };
     }
@@ -552,8 +561,8 @@ form.addEventListener('submit', async e => {
     const res = await fetch(C.sheetsUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data), redirect: 'follow' });
     const out = await res.json();
     if (!out.ok) throw new Error(out.error || 'error');
-    try { localStorage.setItem('sb-rsvp', JSON.stringify({ name, yes })); } catch {}
-    showDone(name, yes);
+    try { localStorage.setItem('sb-rsvp', JSON.stringify({ name, yes, cash })); } catch {}
+    showDone(name, yes, cash);
   } catch (err) {
     console.error(err);
     msg.textContent = 'No pudimos enviar tu confirmación. Revisa tu conexión e inténtalo de nuevo.';

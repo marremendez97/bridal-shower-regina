@@ -8,8 +8,8 @@
 
 const SHEET = 'Confirmaciones';
 const FOLDER_NAME = 'Comprobantes · Bridal Shower Regina';
-const HEADERS = ['Fecha', 'Nombre y apellido', 'Asiste', 'Comprobante', 'Estado', 'Notas'];
-const STATES = ['Por validar', 'Validado', 'Rechazado'];
+const HEADERS = ['Fecha', 'Nombre y apellido', 'Asiste', 'Pago', 'Comprobante', 'Estado', 'Notas'];
+const STATES = ['Por validar', 'Validado', 'Rechazado', 'Por cobrar', 'Cobrado'];
 const MIMES = { 'image/jpeg': 1, 'image/png': 1, 'image/webp': 1, 'image/heic': 1, 'image/heif': 1, 'application/pdf': 1 };
 const MAX_BYTES = 12 * 1024 * 1024;
 
@@ -21,22 +21,25 @@ function setup() {
   sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS])
     .setFontWeight('bold').setBackground('#284B63').setFontColor('#FAF8F4');
   sh.setFrozenRows(1);
-  [150, 240, 70, 140, 120, 260].forEach((w, i) => sh.setColumnWidth(i + 1, w));
-  const states = sh.getRange('E2:E');
+  [150, 240, 70, 120, 140, 120, 260].forEach((w, i) => sh.setColumnWidth(i + 1, w));
+  const states = sh.getRange('F2:F');
   states.setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(STATES, true).setAllowInvalid(true).build());
   const rule = (txt, bg) => SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo(txt).setBackground(bg).setRanges([states]).build();
-  sh.setConditionalFormatRules([rule('Validado', '#D9EAD3'), rule('Rechazado', '#F4CCCC'), rule('Por validar', '#FFF2CC')]);
+  sh.setConditionalFormatRules([rule('Validado', '#D9EAD3'), rule('Rechazado', '#F4CCCC'), rule('Por validar', '#FFF2CC'), rule('Cobrado', '#D9EAD3'), rule('Por cobrar', '#FCE5CD')]);
 
   let res = ss.getSheetByName('Resumen');
   if (!res) res = ss.insertSheet('Resumen');
-  res.getRange('A1:B5').setValues([
+  res.getRange('A1:B8').setValues([
     ['Confirmadas (asisten)', `=COUNTIF(${SHEET}!C:C,"Sí")`],
-    ['Comprobantes validados', `=COUNTIF(${SHEET}!E:E,"Validado")`],
-    ['Por validar', `=COUNTIF(${SHEET}!E:E,"Por validar")`],
-    ['Rechazados', `=COUNTIF(${SHEET}!E:E,"Rechazado")`],
+    ['Pagan por transferencia', `=COUNTIF(${SHEET}!D:D,"Transferencia")`],
+    ['Pagan en efectivo', `=COUNTIF(${SHEET}!D:D,"Efectivo")`],
+    ['Comprobantes validados', `=COUNTIF(${SHEET}!F:F,"Validado")`],
+    ['Comprobantes por validar', `=COUNTIF(${SHEET}!F:F,"Por validar")`],
+    ['Efectivo cobrado', `=COUNTIF(${SHEET}!F:F,"Cobrado")`],
+    ['Rechazados', `=COUNTIF(${SHEET}!F:F,"Rechazado")`],
     ['No asisten', `=COUNTIF(${SHEET}!C:C,"No")`],
   ]);
-  res.getRange('A1:A5').setFontWeight('bold'); res.setColumnWidth(1, 220);
+  res.getRange('A1:A8').setFontWeight('bold'); res.setColumnWidth(1, 220);
 
   folder_();
   const def = ss.getSheetByName('Hoja 1') || ss.getSheetByName('Sheet1');
@@ -70,8 +73,9 @@ function doPost(e) {
     const name = safe_(d.name);
     if (name.length < 3) return json_({ ok: false, error: 'nombre' });
     const yes = d.attending === true;
+    const cash = yes && d.pay === 'efectivo';
     let link = '';
-    if (yes) {
+    if (yes && !cash) {
       const f = d.file || {};
       if (!f.data || !MIMES[f.mime]) return json_({ ok: false, error: 'archivo' });
       const bytes = Utilities.base64Decode(f.data);
@@ -83,7 +87,8 @@ function doPost(e) {
     }
     lock.waitLock(20000);
     const sh = SpreadsheetApp.getActive().getSheetByName(SHEET);
-    sh.appendRow([new Date(), name, yes ? 'Sí' : 'No', link ? `=HYPERLINK("${link}","Ver comprobante")` : '', yes ? 'Por validar' : '—', '']);
+    sh.appendRow([new Date(), name, yes ? 'Sí' : 'No', yes ? (cash ? 'Efectivo' : 'Transferencia') : '—',
+      link ? `=HYPERLINK("${link}","Ver comprobante")` : '', yes ? (cash ? 'Por cobrar' : 'Por validar') : '—', '']);
     return json_({ ok: true });
   } catch (err) {
     return json_({ ok: false, error: String(err && err.message || err) });

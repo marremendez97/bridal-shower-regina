@@ -14,10 +14,10 @@ window.INVITE = {
 
   // Datos bancarios para el depósito (deja "" lo que no aplique)
   bank: {
-    banco:  "",
-    tipo:   "",
-    numero: "",
-    nombre: "",
+    banco:  "Banco Industrial",
+    tipo:   "Monetaria (GTQ)",
+    numero: "0006345011",
+    nombre: "Claudia Castillo",
     monto:  "Q175"
   },
 
